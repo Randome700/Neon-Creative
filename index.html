@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Creative Agency</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#0a0a0a; color:#fff; overflow-x:hidden; }
+
+.bg-animation {
+  position:fixed; width:100%; height:100%; z-index:-2;
+  background:linear-gradient(45deg,#0a0a0a,#1a0a2e,#16213e,#0a0a0a);
+  background-size:400% 400%; animation: gradientShift 20s ease infinite;
+}
+@keyframes gradientShift {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Floating shapes */
+.shape {
+  position:absolute; width:20px; height:20px; border-radius:50%; background:#00ffc8;
+  animation: moveShape 15s linear infinite;
+}
+@keyframes moveShape { 0%{transform:translate(0,0);}100%{transform:translate(100vw,100vh);} }
+
+/* Particles */
+.particle { position:absolute; width:3px; height:3px; background:rgba(0,255,200,0.6); border-radius:50%; animation:float 25s infinite linear; }
+@keyframes float { 0%{transform:translateY(0) translateX(0); opacity:0.2;}50%{opacity:1;}100%{transform:translateY(-100vh) translateX(100px); opacity:0.2;} }
+
+/* Hero */
+header { position:relative; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; overflow:hidden; }
+.hero-title { font-size:5rem; font-weight:900; background:linear-gradient(45deg,#00ffc8,#00b4d8,#ff006e); background-size:200% 200%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:textGradient 4s ease infinite; margin-bottom:1rem; text-shadow:0 0 30px rgba(0,255,200,0.5);}
+@keyframes textGradient { 0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;} }
+.hero-subtitle { font-size:1.5rem; color:#00ffc8; letter-spacing:3px; opacity:0; animation:fadeInUp 1s ease 0.5s forwards; }
+@keyframes fadeInUp { from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);} }
+.scroll-indicator { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); width:30px; height:50px; border:2px solid #00ffc8; border-radius:25px; display:flex; justify-content:center; padding-top:8px;}
+.scroll-indicator::before { content:''; width:6px; height:10px; background:#00ffc8; border-radius:3px; animation:scrollDown 2s infinite; }
+@keyframes scrollDown { 0%,100%{transform:translateY(0);opacity:1;}50%{transform:translateY(15px);opacity:0;} }
+
+/* Sections */
+section { padding:5rem 2rem; max-width:1400px; margin:auto; transform:translateY(0); transition:transform 0.5s ease-out; }
+.section-title { text-align:center; font-size:3rem; margin-bottom:3rem; position:relative; display:inline-block; left:50%; transform:translateX(-50%);}
+.section-title::after { content:''; position:absolute; bottom:-10px; left:0; width:100%; height:4px; background:linear-gradient(90deg,transparent,#00ffc8,transparent); animation:lineExpand 2s ease infinite; }
+@keyframes lineExpand { 0%,100%{width:0%; left:50%;}50%{width:100%; left:0%;} }
+
+/* Glassmorphism cards */
+.cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; margin-bottom:5rem; }
+.glass-card { --x:50%; --y:50%; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:2.5rem; transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); position:relative; overflow:hidden; }
+.glass-card::before { content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background: linear-gradient(45deg,transparent,rgba(0,255,200,0.1),transparent); transform:rotate(45deg); transition:all 0.6s; }
+.glass-card:hover::before { left:100%; }
+.glass-card:hover { transform:translateY(-15px) scale(1.02); box-shadow:0 20px 60px rgba(0,255,200,0.3); border-color: rgba(0,255,200,0.5); }
+.glass-card:hover { background: radial-gradient(circle at var(--x) var(--y), rgba(0,255,200,0.15), rgba(0,0,0,0.05)); }
+.card-icon { font-size:3rem; margin-bottom:1rem; display:inline-block; animation:rotateIcon 10s linear infinite; }
+@keyframes rotateIcon { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.glass-card:hover .card-icon { animation-play-state:paused; transform:scale(1.2); }
+.card-title { font-size:1.5rem; margin-bottom:1rem; color:#00ffc8; }
+.card-description { color:#ccc; line-height:1.6; }
+
+/* 3D flip cards */
+.flip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; perspective:1500px; }
+.flip-wrapper { perspective:1500px; }
+.flip-card { width:100%; height:350px; position:relative; transform-style:preserve-3d; will-change: transform; }
+.flip-card-inner { width:100%; height:100%; position:absolute; transform-style:preserve-3d; transition: transform 0.8s cubic-bezier(0.77,0,0.175,1); box-shadow:0 0 30px rgba(0,255,200,0); }
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); box-shadow:0 0 50px rgba(0,255,200,0.8); }
+.flip-front, .flip-back { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:20px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:2rem; box-shadow:0 10px 40px rgba(0,0,0,0.5); }
+.flip-front { background: linear-gradient(135deg,#667eea 0%,#764ba2 100%); }
+.flip-back { background: linear-gradient(135deg,#f093fb 0%,#f5576c 100%); transform:rotateY(180deg); }
+.flip-front h3, .flip-back h3 { font-size:2rem; margin-bottom:1rem; }
+.flip-back p { text-align:center; line-height:1.6; }
+
+/* Progress bars */
+.progress-item { margin-bottom:2rem; }
+.progress-label { display:flex; justify-content:space-between; margin-bottom:0.5rem; font-weight:600; color:#00ffc8; }
+.progress-bar-container { width:100%; height:30px; background:rgba(255,255,255,0.1); border-radius:15px; overflow:hidden; position:relative; }
+.progress-bar { height:100%; background:linear-gradient(90deg,#00ffc8,#00b4d8); border-radius:15px; display:flex; align-items:center; justify-content:flex-end; padding-right:15px; font-weight:bold; transition: width 2s ease; position:relative; }
+.progress-bar::before { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: shimmer 2s infinite; }
+@keyframes shimmer { to{left:100%;} }
+
+/* Buttons */
+.button-grid { display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; margin-top:3rem; }
+.btn { padding:1rem 2.5rem; border:none; border-radius:50px; font-size:1rem; font-weight:bold; cursor:pointer; transition:all 0.3s; position:relative; overflow:hidden; }
+.btn-neon { background:transparent; color:#00ffc8; border:2px solid #00ffc8; box-shadow:0 0 10px #00ffc8, inset 0 0 10px #00ffc8; }
+.btn-neon:hover { background:#00ffc8; color:#000; box-shadow:0 0 30px #00ffc8, inset 0 0 30px #00ffc8; transform:translateY(-5px); }
+.btn-gradient { background:linear-gradient(45deg,#ff006e,#8338ec,#3a86ff); background-size:200% 200%; color:white; border:none; animation: gradientMove 3s ease infinite; }
+@keyframes gradientMove { 0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;} }
+.btn-gradient:hover { transform:scale(1.1); box-shadow:0 10px 30px rgba(255,0,110,0.5); }
+.btn-3d { background:#00ffc8; color:#000; box-shadow:0 6px 0 #00b49a,0 10px 20px rgba(0,0,0,0.5); }
+.btn-3d:hover { transform:translateY(4px); box-shadow:0 2px 0 #00b49a,0 5px 10px rgba(0,0,0,0.5); }
+.btn-ripple { background:#764ba2; color:white; position:relative; overflow:hidden; }
+.btn-ripple::before { content:''; position:absolute; width:0; height:0; border-radius:50%; background:rgba(255,255,255,0.5); transform:translate(-50%,-50%); transition:width 0.6s, height 0.6s; }
+.btn-ripple:hover::before { width:300px; height:300px; }
+
+/* Cursor trail */
+.neon-cursor { position:absolute; width:100px; height:100px; border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); background: rgba(0,255,200,0.2); box-shadow:0 0 30px rgba(0,255,200,0.5); transition:transform 0.1s ease-out; }
+
+@media(max-width:768px){ .hero-title{font-size:3rem;} .section-title{font-size:2rem;} .cards-grid,.flip-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+<div class="neon-cursor"></div>
+
+<script>
+// Particles
+for(let i=0;i<50;i++){
+  const p=document.createElement('div'); p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDelay=Math.random()*20+'s';
+  p.style.animationDuration=(Math.random()*10+15)+'s';
+  document.body.appendChild(p);
+}
+
+// Floating shapes
+for(let i=0;i<15;i++){
+  const s=document.createElement('div'); s.className='shape';
+  s.style.top=Math.random()*100+'vh';
+  s.style.left=Math.random()*100+'vw';
+  s.style.width=(Math.random()*30+10)+'px';
+  s.style.height=s.style.width;
+  s.style.animationDuration=(Math.random()*20+10)+'s';
+  document.body.appendChild(s);
+}
+
+// Neon cursor
+const neonCursor=document.querySelector('.neon-cursor');
+document.addEventListener('mousemove', e=>{ neonCursor.style.left=e.clientX+'px'; neonCursor.style.top=e.clientY+'px'; });
+
+// Neon card follow
+document.querySelectorAll('.glass-card').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const rect=card.getBoundingClientRect();
+    card.style.setProperty('--x', e.clientX-rect.left+'px');
+    card.style.setProperty('--y', e.clientY-rect.top+'px');
+  });
+});
+
+// Progress bars on scroll
+const progressBars=document.querySelectorAll('.progress-bar');
+const progressSection=document.querySelector('.progress-section');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      progressBars.forEach(bar=>{
+        const width=bar.style.width;
+        bar.style.width='0%';
+        setTimeout(()=>{ bar.style.width=width; },100);
+      });
+      observer.unobserve(progressSection);
+    }
+  });
+},{threshold:0.5});
+
+// Parallax sections
+window.addEventListener('scroll', ()=>{
+  document.querySelectorAll('section').forEach(sec=>{
+    sec.style.transform=`translateY(${window.scrollY*0.03}px)`;
+  });
+});
+</script>
+
+<header>
+  <h1 class="hero-title">Neon Creative</h1>
+  <p class="hero-subtitle">FUTURISTIC DESIGN & INTERACTIVE EXPERIENCES</p>
+  <div class="scroll-indicator"></div>
+</header>
+
+<section class="skills-section">
+  <h2 class="section-title">Our Services</h2>
+  <div class="cards-grid">
+    <div class="glass-card"><div class="card-icon">🎨</div><h3 class="card-title">Design</h3><p class="card-description">Futuristic UI/UX design with glassmorphism, smooth transitions, and neon effects.</p></div>
+    <div class="glass-card"><div class="card-icon">⚡</div><h3 class="card-title">Animation</h3><p class="card-description">Cutting-edge animations and interactions that engage users and bring interfaces to life.</p></div>
+    <div class="glass-card"><div class="card-icon">🚀</div><h3 class="card-title">Innovation</h3><p class="card-description">Creative digital solutions integrating the latest web technologies for maximum impact.</p></div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <h2 class="section-title">Case Studies</h2>
+  <div class="flip-grid">
+    <div class="flip-wrapper">
+      <div class="flip-card"><div class="flip-card-inner">
+        <div class="flip-front"><h3>🎯 Project Alpha</h3><p>Interactive Dashboard</p></div>
+        <div class="flip-back"><h3>✨ Live Experience</h3><p>Smooth 3D card flips, neon UI components, and responsive design for maximum engagement.</p></div>
+      </div></div>
+    </div>
+    <div class="flip-wrapper">
+      <div class="flip-card"><div class="flip-card-inner">
+        <div class="flip-front"><h3>💎 Project Beta</h3><p>Animation Showcase</p></div>
+        <div class="flip-back"><h3>🎨 Stunning Effects</h3><p>Advanced CSS animations, gradient flows, and interactive hover effects for a futuristic feel.</p></div>
+      </div></div>
+    </div>
+    <div class="flip-wrapper">
+      <div class="flip-card"><div class="flip-card-inner">
+        <div class="flip-front"><h3>🌟 Project Gamma</h3><p>Interactive Landing</p></div>
+        <div class="flip-back"><h3>🔥 Immersive UI</h3><p>3D transforms, glassmorphism cards, and particle backgrounds combining for a fully immersive experience.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="progress-section">
+  <h2 class="section-title">Team Expertise</h2>
+  <div class="progress-item"><div class="progress-label"><span>Design</span><span>95%</span></div><div class="progress-bar-container"><div class="progress-bar" style="width:95%;"></div></div></div>
+  <div class="progress-item"><div class="progress-label"><span>Animation</span><span>92%</span></div><div class="progress-bar-container"><div class="progress-bar" style="width:92%;"></div></div></div>
+  <div class="progress-item"><div class="progress-label"><span>Development</span><span>88%</span></div><div class="progress-bar-container"><div class="progress-bar" style="width:88%;"></div></div></div>
+  <div class="progress-item"><div class="progress-label"><span>UX Strategy</span><span>90%</span></div><div class="progress-bar-container"><div class="progress-bar" style="width:90%;"></div></div></div>
+</section>
+
+<section class="button-showcase">
+  <h2 class="section-title">Explore Features</h2>
+  <div class="button-grid">
+    <button class="btn btn-neon">Neon Glow</button>
+    <button class="btn btn-gradient">Gradient Flow</button>
+    <button class="btn btn-3d">3D Press</button>
+    <button class="btn btn-ripple">Ripple Effect</button>
+  </div>
+</section>
+</body>
+</html>
